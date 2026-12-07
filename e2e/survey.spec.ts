@@ -62,12 +62,12 @@ test('opinion example: agreement is asked once per rated argument by its title, 
   const labeled = file(dp.posts, 'labeled_'), unlabeled = file(dp.posts, 'unlabeled_');
   const rated = [...labeled, ...unlabeled].sort((a, b) => Number(a.survey_pos) - Number(b.survey_pos));
   expect(clicked.demographicStems).toHaveLength(1 + rated.length);   // the plain question, then one per rated argument
-  expect(clicked.demographicStems.slice(1)).toEqual(rated.map((r) => `How much do you agree with the following statement? "${titleOf(r.artifact_id)}"`));
+  expect(clicked.demographicStems.slice(1)).toEqual(rated.map((r) => `Do you agree with this statement? "${titleOf(r.artifact_id)}"`));
   expect(clicked.demographics.slice(1)).toEqual(Array(rated.length).fill('Agree'));
 
   expect(rated.every((r) => r.demo_agreement === 'Agree')).toBe(true);
   const [session] = file(dp.posts, 'session_');
-  expect(session.demo_ai_tool_use).toBe('Weekly');
+  expect(session.demo_ai_tool_use).toBe('A few times a month');
   expect(session).not.toHaveProperty('demo_agreement');
   expect(labeled[0]).not.toHaveProperty('demo_ai_tool_use');
 });
