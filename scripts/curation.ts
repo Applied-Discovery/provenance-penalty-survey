@@ -10,7 +10,7 @@ export const domainsDir = () => resolve(pkgRoot(), 'domains');
  * Where curation folders live: a curation root outside this repo, given by `--curation DIR` or `CURATION_DIR` (one is
  * required). A curation folder `<root>/<name>/` holds curationCriteria.md, the pre-anonymisation
  * artifacts (`artifacts/human_*.<ext>`, `artifacts/ai_*.<ext>`), the prompts that produced the AI artifacts
- * (`prompts/`) and, after `anonymize`, `artifact_map.json`. None of it is deployed; only the manifest and the
+ * (`prompts/`) and, after `anonymize`, `artifact_map.json`. None of it is deployed; only the manifest, the credits and the
  * anonymised artifacts under domains/<name>/ are.
  */
 export const CURATION_OPTION = { curation: { type: 'string' as const } };

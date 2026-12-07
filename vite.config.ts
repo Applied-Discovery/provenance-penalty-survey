@@ -8,6 +8,9 @@ const domains = existsSync(domainsDir)
   ? readdirSync(domainsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
   : [];
 const pagePath = (d: string) => resolve(domainsDir, d, 'index.html');
+/** CREDITS.md and any LICENSE* file in a domain folder: the notices that travel with its artifacts. */
+const noticeFiles = (d: string) =>
+  readdirSync(resolve(domainsDir, d)).filter((f) => f === 'CREDITS.md' || /^LICENSE/.test(f));
 const page = () => readFileSync(resolve(__dirname, 'web/index.html'), 'utf8');
 
 /**
@@ -40,10 +43,12 @@ export default defineConfig({
     domainPages(),
     // The plugin preserves each src path under dest, so dest is the outDir root: domains/<d>/index.html ends up
     // beside domains/<d>/domainManifest.json and domains/<d>/artifacts/, matching the relative fetches at runtime.
+    // A domain's credits and licence notices, where it has them, are deployed with the artifacts they cover.
     viteStaticCopy({
       targets: domains.flatMap((d) => [
         { src: `domains/${d}/domainManifest.json`, dest: '.' },
         { src: `domains/${d}/artifacts`, dest: '.' },
+        ...noticeFiles(d).map((f) => ({ src: `domains/${d}/${f}`, dest: '.' })),
       ]),
     }),
   ],
