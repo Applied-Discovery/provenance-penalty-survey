@@ -10,7 +10,7 @@ export function labelSentence(m: DomainManifest, author: 'human' | 'ai'): string
   return author === 'human' ? humanLabel(m.human_verb, noun) : aiLabel(noun);
 }
 
-/** jsPsych 8 button_html callback: the number and its verbal anchor side by side, equally prominent (D17). */
+/** jsPsych 8 button_html callback: the number and its verbal anchor side by side, equally prominent. */
 export const ratingButtonHtml = (choice: string, index: number) =>
   `<button class="jspsych-btn rating-btn"><span class="rating-n">${choice}</span><span class="rating-anchor">${RATING_ANCHORS[index]}</span></button>`;
 

@@ -7,8 +7,8 @@ const run = study ? test : test.skip;
 
 // One full session, built by the same plan, submission and row code the live page runs, posted through the real
 // sink so the test component on OSF holds files shaped exactly like study data: every column, the start-time
-// suffix in the file names, 30 labeled rows, 8 unlabeled rows. DataPipe validation (PRE_GO_LIVE_CHECKLIST.md §2)
-// is exercised on the way. `read_export()` in 02_design/power_calc can be run on a download of the component.
+// suffix in the file names, 30 labeled rows, 8 unlabeled rows. DataPipe validation (README, Security notes)
+// is exercised on the way. A download of the component can be read with `read_export()` in the analysis repo.
 run('writes one full session, labeled and unlabeled files to the test DataPipe experiment', async () => {
   const sid = `e2e_${crypto.randomUUID()}`, start = new Date().toISOString();
   const { manifest, submission } = simulateSubmission('creative_writing', sid, start);

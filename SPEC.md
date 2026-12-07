@@ -208,7 +208,7 @@ DataPipeSink names files `<session|labeled|unlabeled>_<session id>_<start time>.
 
 ## Example Use
 
-A deployed domain holds only data; the shared page in `web/` is served at `domains/<name>/` by `vite.config.ts`. The curation criteria, prompts and artifact rename map stay in the study repo's curation folder and on OSF.
+A deployed domain holds only data; the shared page in `web/` is served at `domains/<name>/` by `vite.config.ts`. The curation criteria, prompts and artifact rename map are kept in the curation folder, outside this repo, and on OSF.
 
 ```
 |- domains/

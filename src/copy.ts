@@ -1,6 +1,5 @@
-// Draft consent and debrief text follow ETHICS.md: authorised-deception consent that stays general;
+// Consent and debrief text: authorised-deception consent that stays general;
 // debrief that states labels were randomly assigned and why, and offers one-click withdrawal.
-// The PI approves final wording before collection (D10).
 export const COPY = {
   consentTitle: 'Consent',
   consentBody: (expectedMinutes: string) => [

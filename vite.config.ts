@@ -12,7 +12,7 @@ const page = () => readFileSync(resolve(__dirname, 'web/index.html'), 'utf8');
 
 /**
  * Serves the shared page `web/index.html` at `domains/<name>/` for every domain, in dev and in the
- * build, so a domain folder holds only data (D19). Build: each `domains/<name>/index.html` is a
+ * build, so a domain folder holds only data. Build: each `domains/<name>/index.html` is a
  * virtual entry whose source is the shared page. Dev: a middleware answers the same URLs.
  */
 function domainPages(): Plugin {

@@ -118,7 +118,7 @@ export function anonymizeDomain(domainDir: string, curationDir: string): { from:
 function main(argv: string[]) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: CURATION_OPTION });
   const name = positionals[0];
-  if (!name) { process.stderr.write('usage: npm run anonymize -- <name> [--curation DIR]\n'); process.exit(1); }
+  if (!name) { process.stderr.write('usage: npm run anonymize -- <name> --curation DIR (or set CURATION_DIR)\n'); process.exit(1); }
   checkName(name);
   const curationDir = join(curationRoot(values.curation), name);
   if (!existsSync(curationDir)) throw new Error(`no curation folder at ${curationDir}`);
