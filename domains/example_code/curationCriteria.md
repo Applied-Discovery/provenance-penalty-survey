@@ -13,5 +13,4 @@ must never be treated as, or included in, a study pool.
 A real domain replaces this entire file with the frozen curation criteria
 for its actual artifact pool (selection rules, source, date range, exclusion
 rules, etc.), and that file — together with the domain's `domainManifest.json`
-and artifacts — is uploaded to OSF and frozen before data collection begins,
-per `02_design/BENCHMARK.md`.
+and artifacts — is uploaded to OSF and frozen before data collection begins.

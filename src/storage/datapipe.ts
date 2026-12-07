@@ -18,7 +18,7 @@ export function sessionFileName(prefix: string, sessionId: unknown, startTime?: 
  * File names are `<prefix>_<session id>[_<start time>].csv`. DataPipe refuses a name that already exists on OSF, so
  * without the start time a session whose first attempt half-landed could never be resubmitted. With it, the in-page
  * retry reuses the name (same page, same start time) while a reload-and-redo gets fresh files; the analysis keeps the
- * first complete set per session id (ANALYSIS.md, exclusions).
+ * earliest file set per session id.
  */
 export class DataPipeSink implements Sink {
   private buffer = new Map<string, Row[]>();      // filename -> rows, replaced (not appended) on each write; posted together by flush()

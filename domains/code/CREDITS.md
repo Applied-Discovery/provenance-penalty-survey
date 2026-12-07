@@ -2,8 +2,6 @@
 
 The 20 human-written solutions in `artifacts/` (listed below by their anonymised file name) are copies, some lightly edited, of files from the MIT-licensed GitHub repositories below. Each link points to the exact revision copied. The AI-written counterparts were generated from the problem statement only and carry no third-party licence.
 
-Added 2026-09-19. The study that used these files ran on 2026-09-18 without this notice; see the run log in the research repository.
-
 ## Artifacts
 
 | Artifact | Source file (revision) | Commit date | Repository |

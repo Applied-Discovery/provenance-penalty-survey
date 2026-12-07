@@ -13,7 +13,7 @@ export interface ScaffoldOptions {
 /** Default session shape for the registered 40-artifact pool: 30 labeled (15 human-labeled, 15 AI-labeled), 8 unlabeled
  * and one attention check, which also uses a pool artifact. 39 of 40, the closest fit to the registered 2:2:1 ratio. */
 export const DEFAULTS = { labeled: 30, unlabeled: 8, attentionChecks: 1, evaluatorClass: 'lay' as const };
-export const POOL_SIZE = 40;   // artifacts per domain, BENCHMARK.md
+export const POOL_SIZE = 40;   // artifacts per domain: 20 human, 20 AI
 
 const collator = new Intl.Collator('en', { numeric: true });
 
@@ -31,7 +31,7 @@ export function readPool(curationDir: string): { human: string[]; ai: string[] }
  * Step 2 of adding a domain: builds domains/<name>/ from the curated pool in <curationRoot>/<name>/. Writes the
  * manifest with its pools filled 0..N-1 in natural name order and copies the artifacts, still under their
  * human_ and ai_ names; `anonymize` removes the prefixes. The page is shared (web/, served at domains/<name>/ by
- * vite.config.ts), so nothing else is written (D19). Validates the manifest first and writes nothing if it would not
+ * vite.config.ts), so nothing else is written. Validates the manifest first and writes nothing if it would not
  * validate or if domains/<name>/ already exists. Returns the pool sizes and the paths written, relative to domainsRoot.
  */
 export function scaffoldDomain(curationRootDir: string, domainsRoot: string, o: ScaffoldOptions): { human: number; ai: number; written: string[] } {
@@ -72,7 +72,7 @@ export function scaffoldDomain(curationRootDir: string, domainsRoot: string, o: 
 
 const USAGE = `usage: npm run scaffold -- <name> --type text|image|code --noun <stem noun>
        [--verb <human verb>] [--class lay|expert] [--minutes <consent duration>]
-       [--labeled N] [--unlabeled N] [--checks N] [--avoid-pairs] [--curation DIR]`;
+       [--labeled N] [--unlabeled N] [--checks N] [--avoid-pairs] --curation DIR (or set CURATION_DIR)`;
 
 function main(argv: string[]) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: {

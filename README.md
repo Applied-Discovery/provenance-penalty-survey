@@ -1,12 +1,16 @@
 # Survey Platform
 
-Public hosting copy of the survey platform from the private
-`Applied-Discovery/provenance-penalty` repository (tag
-`survey-moved-to-public-repo`). It holds only what the survey needs to run:
-the shared page, the domain manifests and anonymised artifacts. Curation
-criteria, prompts and the artifact rename maps stay in the private repo and
-on OSF. Pushes to `main` deploy `dist/` to GitHub Pages via
-`.github/workflows/pages.yml`.
+A survey platform for measuring the provenance penalty: how ratings of the
+same work change when it is labelled as made by a person or by AI. It ran
+the study *The Provenance Penalty*; the data, analysis and results are in
+[Applied-Discovery/provenance-penalty](https://github.com/Applied-Discovery/provenance-penalty).
+
+The study's domains are `creative_writing`, `code`, `painting`, `legal` and
+`opinion`. The `example*` domains are placeholders for development and
+`test` is a smoke-test fixture. The site is hosted on GitHub Pages at
+<https://survey.applieddiscovery.xyz/>; pushes to `main` deploy `dist/` via
+`.github/workflows/pages.yml`. The repository holds what the survey needs to
+run: the shared page, the domain manifests and the anonymised artifacts.
 
 A jsPsych-based package that runs provenance-penalty surveys and pushes
 responses to DataPipe/OSF. Each domain plugs in via a `domainManifest.json`
@@ -49,10 +53,10 @@ Type-checks with `tsc --noEmit`, then builds the shared page once per
 
 ## Add a domain
 
-Curation happens in the private study repo, in a curation folder per domain;
-this repo holds only what the survey deploys. The scripts find the curation
-root at `../provenance-penalty/03_run/curation` (a sibling checkout); pass
-`--curation DIR` or set `CURATION_DIR` to point elsewhere. Three steps:
+Curation happens outside this repo, in a curation root folder with one
+folder per domain; this repo holds only what the survey deploys. The scripts
+need the curation root: pass `--curation DIR` or set `CURATION_DIR`. Three
+steps:
 
 ```
 npm run new-domain -- <name>
@@ -139,7 +143,7 @@ the redirect delay, and the participant is sent to `redirect`, the platform's
 screen-out completion URL (on Prolific, a second completion code of the
 "screened out" kind). The odd screened-out row may not land; the platform's
 screen-out count is the reference. Fix the
-question and answer before collection and record them in the run log; the
+question and answer before collection and record them with the run; the
 registration's pass mark is one out of one. `domains/test/` and
 `domains/code/` carry examples.
 
@@ -164,8 +168,7 @@ as `artifact_map.json`, so each anonymised file traces back to its prompt, and
 refuses to run on a domain that is already anonymised. Then set `osf_study`
 and, for Prolific, `completion_redirect` in the manifest, and freeze the
 manifest, artifacts and `curationCriteria.md` on OSF before data collection
-begins (see `02_design/BENCHMARK.md`, domain package, and
-`02_design/OSF_ACTIONS.md` §4.5 in the study repo).
+begins.
 
 ## Smoke-test domain
 
@@ -186,9 +189,9 @@ storage code run as in the browser, with ratings drawn from a known per-domain
 penalty, and each session's three files land in `<dir>` under their DataPipe
 names. Every twentieth session takes a role the analysis must exclude (a
 half-landed submission, a reload-and-redo, a withdrawal, a failed attention
-check). `truth_domains.csv` and `truth_params.csv` record what was planted.
-`02_design/power_calc/test_pipeline.R` runs this and checks the analysis
-against it.
+check). `truth_domains.csv` and `truth_params.csv` record what was planted,
+so an analysis run on the export can be checked against them. The planted
+domains and penalties are hypothetical, not study results.
 
 ## Security notes
 
@@ -229,8 +232,9 @@ Every row carries `session_id` and `start_time`, so a file set can be matched
 to its session row from content alone. The three files are posted at once (DataPipe
 takes several seconds per request, so this is one wait rather than three), behind a
 saving page that asks the participant to keep the tab open; a file that fails is
-re-sent once while the ones that landed are not. The analysis keeps the first complete
-set per session id (see `02_design/ANALYSIS.md`, exclusions). A session screened
+re-sent once while the ones that landed are not. The analysis keeps the earliest
+file set per session id and excludes it if incomplete (`analysis/R/load_data.R` in
+[the companion repo](https://github.com/Applied-Discovery/provenance-penalty)). A session screened
 out at the expertise question writes the `session_` file only, with zero counts,
 empty statistics and `prescreen_passed` false.
 
@@ -256,8 +260,16 @@ failure page rather than on a rating trial.
 plan, submission and row code as the live page, 30 labeled and 8 unlabeled
 rows, start-time file suffix) to DataPipe and OSF, to confirm `DataPipeSink`
 still talks to the live service and passes its validation. A download of the
-test component loads with `read_export()` in `02_design/power_calc`.
+test component loads with `read_export()` in the companion repo's
+`analysis/R/load_data.R`.
 It needs its own DataPipe experiment id, pointed at an OSF test component
 distinct from any study domain's component, in `E2E_OSF_STUDY` (see
 `.env.example`). Never point it at a study experiment id. With that variable
 unset the test skips; `npm test` never touches the network. Nothing loads `.env` automatically — export its variables into the shell first, e.g. `set -a; source .env; set +a`.
+
+## Licence
+
+The code is MIT-licensed ([LICENSE](LICENSE)). The files under
+`domains/*/artifacts` keep their own licences, listed in each domain's
+credits. The AI-generated legal answers contain the CC BY-SA questions they
+answer and are offered under CC BY-SA ([LICENSE](LICENSE)).
